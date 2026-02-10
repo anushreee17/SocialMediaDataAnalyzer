@@ -37,7 +37,7 @@ def average_engagement(data):
 
 
 def main():
-    data = load_data("data/social_media_data.csv")
+    data = load_data("social_media_data.csv")
     enriched_data = add_engagement_score(data)
     high_posts = filter_high_engagement(enriched_data)
     avg_eng = average_engagement(enriched_data)
@@ -53,4 +53,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
