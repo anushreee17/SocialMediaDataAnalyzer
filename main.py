@@ -1,7 +1,7 @@
 import csv
 from analyzer import (
+    add_engagement_score,
     filter_high_engagement,
-    map_engagement,
     average_engagement
 )
 
@@ -17,17 +17,22 @@ def load_data(filename):
             'category': row['category']
         }, reader))
 
+
 def main():
     posts = load_data('social_media_data.csv')
 
     print("\n--- SOCIAL MEDIA DATA ANALYSIS ---")
 
-    enriched_posts = map_engagement(posts)
-    high_engagement = filter_high_engagement(posts)
+    enriched_posts = add_engagement_score(posts)
+    high_engagement = filter_high_engagement(enriched_posts)
 
     print("\nHigh Engagement Posts:")
     for post in high_engagement:
         print(post)
 
-    avg = average_engagement(posts)
+    avg = average_engagement(enriched_posts)
     print(f"\nAverage Engagement Score: {avg:.2f}")
+
+
+if __name__ == "__main__":
+    main()
